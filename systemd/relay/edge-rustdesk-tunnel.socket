@@ -1,0 +1,9 @@
+[Unit]
+Description=Public socket for edge rustdesk
+[Socket]
+ListenStream=[::]:21118
+Accept=no
+NoDelay=true
+KeepAlive=true
+[Install]
+WantedBy=sockets.target

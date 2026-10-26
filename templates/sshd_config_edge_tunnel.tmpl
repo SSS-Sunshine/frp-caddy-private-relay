@@ -1,0 +1,20 @@
+# Independent SSH endpoint; application credentials are not bundled.
+Port 22022
+ListenAddress 127.0.0.1
+HostKey /etc/ssh/ssh_host_ed25519_key
+HostKey /etc/ssh/ssh_host_rsa_key
+PidFile /run/sshd-edge-tunnel.pid
+AuthorizedKeysFile .ssh/authorized_keys_tunnel
+AllowUsers {{EDGE_USER}}
+PubkeyAuthentication yes
+AuthenticationMethods publickey
+PasswordAuthentication no
+KbdInteractiveAuthentication no
+PermitRootLogin no
+PermitEmptyPasswords no
+UsePAM yes
+DisableForwarding yes
+PermitTunnel no
+X11Forwarding no
+LogLevel VERBOSE
+Subsystem sftp internal-sftp

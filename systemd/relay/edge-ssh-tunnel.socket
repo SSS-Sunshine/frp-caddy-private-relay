@@ -1,0 +1,9 @@
+[Unit]
+Description=Public socket for edge ssh
+[Socket]
+ListenStream=[::]:12222
+Accept=no
+NoDelay=true
+KeepAlive=true
+[Install]
+WantedBy=sockets.target

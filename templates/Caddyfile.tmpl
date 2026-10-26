@@ -1,0 +1,70 @@
+{
+	admin 127.0.0.1:2019
+	auto_https disable_redirects
+}
+
+# Requires the caddy-dns/alidns module. Credentials are never in this file.
+(dns_tls) {
+	tls {
+		dns alidns {
+			access_key_id {env.ALIYUN_ACCESS_KEY_ID}
+			access_key_secret {env.ALIYUN_ACCESS_KEY_SECRET}
+		}
+	}
+}
+
+# COMPATIBILITY: loopback HTTPS upstreams use application self-signed certificates.
+# FRP protects the relay-to-edge hop with mTLS; this does NOT verify the app's cert.
+# See docs/security.md before changing the network boundary.
+(loopback_https) {
+	transport http {
+		tls_insecure_skip_verify
+	}
+}
+
+https://{{RELAY_DOMAIN}}:18443 {
+	import dns_tls
+	encode zstd gzip
+	route {
+		@gateway path /zh* /gateway* /v1* /mimo* /ops*
+		reverse_proxy @gateway https://127.0.0.1:18081 {
+			import loopback_https
+		}
+		reverse_proxy http://127.0.0.1:18080
+	}
+}
+https://{{RELAY_DOMAIN}}:18444 {
+	import dns_tls
+	# FRPS dashboard supplies its own authentication.
+	reverse_proxy http://127.0.0.1:7500
+}
+https://{{RELAY_DOMAIN}}:8770 {
+	import dns_tls
+	encode zstd gzip
+	reverse_proxy https://127.0.0.1:18770 {
+		import loopback_https
+	}
+}
+https://{{RELAY_DOMAIN}}:5212 {
+	import dns_tls
+	encode zstd gzip
+	reverse_proxy http://127.0.0.1:18712
+}
+https://{{RELAY_DOMAIN}}:8188 {
+	import dns_tls
+	encode zstd gzip
+	reverse_proxy https://127.0.0.1:18818 {
+		header_up Host {hostport}
+		import loopback_https
+	}
+}
+https://{{RELAY_DOMAIN}}:6006 {
+	import dns_tls
+	basic_auth {
+		operator {{WEB_PASSWORD_HASH}}
+	}
+	encode zstd gzip
+	reverse_proxy http://127.0.0.1:18606 {
+		header_up Host {hostport}
+	}
+}

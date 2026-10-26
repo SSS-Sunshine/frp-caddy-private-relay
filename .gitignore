@@ -1,0 +1,20 @@
+# Never commit rendered configurations, credentials or captured production data.
+.local/
+dist/
+secrets/
+pki/
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.crt
+*.p12
+*.pfx
+*authorized_keys*
+*id_rsa*
+*id_ed25519*
+*.log
+*.pcap
+*.pcapng
+__pycache__/

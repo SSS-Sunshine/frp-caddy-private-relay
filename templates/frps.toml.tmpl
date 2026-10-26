@@ -1,0 +1,26 @@
+# Do not publish every FRP landing port.
+bindAddr = "::"
+bindPort = 17000
+proxyBindAddr = "127.0.0.1"
+transport.tls.force = true
+transport.tls.certFile = "/etc/frp/pki/server.crt"
+transport.tls.keyFile = "/etc/frp/pki/server.key"
+transport.tls.trustedCaFile = "/etc/frp/pki/ca.crt"
+auth.method = "token"
+auth.additionalScopes = ["HeartBeats", "NewWorkConns"]
+auth.tokenSource.type = "file"
+auth.tokenSource.file.path = "/etc/frp/token"
+allowPorts = [
+  { single = 18022 }, { single = 18080 }, { single = 18081 },
+  { single = 18118 }, { single = 18770 }, { single = 18712 },
+  { single = 18818 }, { single = 18606 },
+]
+webServer.addr = "127.0.0.1"
+webServer.port = 7500
+webServer.user = "admin"
+webServer.password = "{{FRPS_DASHBOARD_PASSWORD}}"
+webServer.pprofEnable = false
+enablePrometheus = true
+log.to = "console"
+log.level = "info"
+log.maxDays = 7

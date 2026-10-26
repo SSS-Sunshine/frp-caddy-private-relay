@@ -1,0 +1,7 @@
+[Unit]
+Description=Read-only Caddy certificate expiry check
+After=caddy.service
+[Service]
+Type=oneshot
+EnvironmentFile=/etc/caddy/cert-check.env
+ExecStart=/usr/local/sbin/check-certificate

@@ -1,0 +1,9 @@
+[Unit]
+Description=Daily Caddy certificate expiry check
+[Timer]
+OnBootSec=10min
+OnCalendar=daily
+RandomizedDelaySec=1h
+Persistent=true
+[Install]
+WantedBy=timers.target

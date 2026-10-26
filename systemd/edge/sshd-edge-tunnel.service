@@ -1,0 +1,17 @@
+[Unit]
+Description=Key-only SSH endpoint for the FRP public tunnel
+After=network-online.target ssh.service
+Wants=network-online.target
+[Service]
+Type=notify
+RuntimeDirectory=sshd
+RuntimeDirectoryMode=0755
+RuntimeDirectoryPreserve=yes
+ExecStartPre=/usr/sbin/sshd -t -f /etc/ssh/sshd_config_edge_tunnel
+ExecStart=/usr/sbin/sshd -D -f /etc/ssh/sshd_config_edge_tunnel
+ExecReload=/bin/kill -HUP $MAINPID
+KillMode=process
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=multi-user.target

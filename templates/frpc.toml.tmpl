@@ -1,0 +1,108 @@
+# FRP 0.71.0. Tokens and private keys are separate local files.
+serverAddr = "{{RELAY_DOMAIN}}"
+serverPort = 17000
+loginFailExit = false
+transport.tls.enable = true
+transport.tls.certFile = "/home/{{EDGE_USER}}/frp/client.crt"
+transport.tls.keyFile = "/home/{{EDGE_USER}}/frp/client.key"
+transport.tls.trustedCaFile = "/home/{{EDGE_USER}}/frp/ca.crt"
+transport.tls.serverName = "{{RELAY_DOMAIN}}"
+auth.method = "token"
+auth.additionalScopes = ["HeartBeats", "NewWorkConns"]
+auth.tokenSource.type = "file"
+auth.tokenSource.file.path = "/home/{{EDGE_USER}}/frp/token"
+log.to = "console"
+log.level = "info"
+log.maxDays = 7
+
+[[proxies]]
+name = "edge-webui"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 3000
+remotePort = 18080
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
+
+[[proxies]]
+name = "edge-gateway"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 443
+remotePort = 18081
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
+
+[[proxies]]
+name = "edge-ssh-key-only"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 22022
+remotePort = 18022
+transport.useEncryption = true
+
+[[proxies]]
+name = "edge-rustdesk"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 21118
+remotePort = 18118
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
+
+[[proxies]]
+name = "edge-custom-web"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8770
+remotePort = 18770
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
+
+[[proxies]]
+name = "edge-cloudreve"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 5212
+remotePort = 18712
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
+
+[[proxies]]
+name = "edge-comfyui"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 8188
+remotePort = 18818
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
+
+[[proxies]]
+name = "edge-tensorboard"
+type = "tcp"
+localIP = "127.0.0.1"
+localPort = 6006
+remotePort = 18606
+transport.useEncryption = true
+healthCheck.type = "tcp"
+healthCheck.timeoutSeconds = 3
+healthCheck.maxFailed = 3
+healthCheck.intervalSeconds = 10
